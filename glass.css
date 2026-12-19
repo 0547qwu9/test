@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box; /*required for my standards*/
+}
+
+html, body {
+  width: 100%; /*Makes the element take up 100% of the available width.*/
+  max-width: 100%; /*	Prevents the element from being bigger that what it is in*/
+  overflow-x: clip; /*Culling anything that overflows*/
+}
+
+body {
+  overflow-x: hidden; /*Prevents horizontal scrolling*/
+  margin: 0; /*Replaces the browser's default margin*/
+  min-height: 100vh; /*Makes the body at least as tall as the screen*/
+  width: 100%; /*Makes the body take up 100% of the available width*/
+  display: flex; /*Lets you easily position elements inside it*/
+  justify-content: center; /*Centers the elements horizontally*/
+  align-items: flex-start;
+  font-family: sans-serif; /*Sets the default font to sans-serif*/
+  background: linear-gradient(0deg, #000000, #0e0e0e, #181818, #252525, #252525) no-repeat; /*Backround gradient and does not repeat so gradient continues*/
+  background-size: 100% 100%; /*background fills 100% of W and H*/
+  background-position: center 0%;
+  background-attachment: scroll; /*Keeps the background in a scrolled position relative to the viewport when scrolling*/
+  /*background-size: cover; /*Makes the background cover the entire available area*/
+}
+
+.glass-box {
+  position: relative; /*Positions the element relative to its normal position*/
+  z-index: 2; /*Sits the element 2 layers above the default layer*/
+  margin: 15vh auto;
+  width: 100%; /*size of box*/
+  max-width: 1200px;
+  padding: 40px; /*x pixels of space inside the box is spaced for content*/
+  box-sizing: border-box;
+  color: #fff;
+  text-align: center; /*centers text to the center*/
+  background: rgba(255, 255, 255, 0.2); /*Backround color of the box with 0.2 opacity*/
+  backdrop-filter: url(#liquid-glass); /*Blurs anything behind the box*/
+  -webkit-backdrop-filter: blur(2px);
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(0, 0, 0, 0.2); /*Creates a border around the box*/
+  -webkit-backdrop-filter: blur(2px); /*for older ios browsers or ones taht uses WebKit prefix*/
+  border-radius: 8px; /*Rounds the corners of the box*/
+
+  backdrop-filter: blur(2px) url(#liquid-glass);
+  -webkit-backdrop-filter: blur(2px);
+
+  box-shadow: 
+    8px 8px 8px rgba(0, 0, 0, 0.2),
+    /*First val is the horizontal offset of the box*/
+    /*Second val is the vertical offset of the box*/
+    /*Third val is the ammount of blur of the box*/
+    inset 0px 0px 8px 4px rgba(0, 0, 0, 0.2);
+    /*Inset places the shadow inside the box*/
+    /*First val is the horizontal offset of the box*/
+    /*Second val is the vertical offset of the box*/
+    /*Third val is the ammount of blur of the box*/
+    /*Forth is the shadow speard of the box*/
+}
+
+.bg-text {
+  position: absolute; /*Uses persentage instead of px for positioning*/
+  z-index: 1;
+  font-size: clamp(1rem, 10vw, 5rem); /*(Minimum font size, Preferred font size, Maximum font size)*/
+  color: #ffffff;
+  top: 50%; /*positioning reference at 50% of the container height*/
+  left: 50%; /*positioning reference at 50% of the container width*/
+  transform: translate(-50%, -100%); /*(moves it left by half its own width, moves it up by its entire height)*/
+  max-width: 100%; /*Prevents element from becoming wider than its containing block*/
+  text-align: center; /*Centers the text horizontally inside its element*/
+  overflow-wrap: anywhere; /*long words or strings to break onto another line if they don't fit*/
+}
